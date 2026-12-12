@@ -1,0 +1,11 @@
+import {build} from 'esbuild';
+import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const base=path.dirname(fileURLToPath(import.meta.url));
+const read=file=>fs.readFileSync(path.join(base,file),'utf8');
+const result=await build({absWorkingDir:base,entryPoints:['src/main.js'],bundle:true,minify:true,write:false,format:'iife',target:['chrome97','firefox100','safari16'],loader:{'.glb':'binary'},legalComments:'inline',charset:'utf8'});
+const out=read('src/frame.html').replace('/*css*/',()=>read('src/style.css')).replace('/*bundle*/',()=>result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'));
+fs.writeFileSync(path.join(base,'雪线拉力.html'),out);
+fs.copyFileSync(path.join(base,'node_modules/three/LICENSE'),path.join(base,'Three-LICENSE.txt'));
+console.log('Snowline Rally',Buffer.byteLength(out),'bytes');

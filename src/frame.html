@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#112128"><title>雪线拉力 · Snowline Rally</title><style>/*css*/</style></head>
+<body data-state="loading"><canvas id="field" tabindex="0" aria-label="实时三维驾驶场景"></canvas><div id="shade"></div>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5l7 7-7 7"/></symbol><symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.2m3.6 0h.2m3.6 0h.2m3.6 0h.2M6 12h.2m3.6 0h.2m3.6 0h.2m3.6 0h.2M8 15h8"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><path d="M18 8c-1.8-.8-3.8-1.1-6-1.1-5.9 0-10 2.4-10 5.1s4.1 5.1 10 5.1 10-2.4 10-5.1c0-1-.5-1.8-1-2.2M15 4l3 4-4 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 3 8"/></symbol>
+</defs></svg>
+<div id="loading"><div class="badge"><i></i><i></i><i></i></div><strong>雪线拉力</strong><span id="loadtext">正在准备山路与车库</span><button class="sub" id="retry" hidden>重新加载</button></div>
+<header><div class="brand"><div class="badge"><i></i><i></i><i></i></div><span>雪线拉力</span><em>SNOWLINE</em></div>
+<div class="tools"><button id="quality" title="切换渲染精度">高清</button><button id="help" title="操作说明 H" aria-label="操作说明"><svg><use href="#keys"/></svg></button><button id="sound" title="声音 M" aria-label="切换声音"><svg><use id="speaker" href="#audio"/></svg></button><button id="fs" title="全屏 F" aria-label="全屏"><svg><use href="#full"/></svg></button><button id="pauseBtn" title="暂停 Esc" aria-label="暂停"><svg><use href="#pause"/></svg></button></div></header>
+<section id="garage"><div class="vehicle"><div class="small"><b id="idx">01</b> / 05 <span></span><span id="make"></span></div><h1 id="title"></h1><div id="spec"></div><p id="bio"></p><div id="stats"></div>
+<div class="select"><button id="prev" aria-label="上一台车"><svg class="flip"><use href="#chevron"/></svg></button><div id="dots"></div><button id="next" aria-label="下一台车"><svg><use href="#chevron"/></svg></button></div></div>
+<div id="orbitTip"><svg><use href="#orbit"/></svg>拖动看车<span> · 滚轮缩放</span></div>
+<footer><div class="choice"><div class="cap">选择赛道 <small> / COURSE</small></div><div id="routes"></div></div><div class="launch"><span id="pb"></span><div class="startRow"><button id="tour" title="自动驾驶一圈，欣赏赛道景色">自动试驾</button><button class="primary" id="start">开始计时赛<svg><use href="#arrow"/></svg></button></div></div></footer></section>
+<section id="race"><div class="raceInfo"><div class="small" id="sector"></div><strong id="time">00:00.00</strong><div class="subline" id="gateInfo"></div><div class="meter"><i id="progress"></i></div></div>
+<div id="navigator"><svg id="bend" viewBox="0 0 40 40"><path id="bendPath" d="M20 35V6M10 16 20 6 30 16"/></svg><div><strong id="callout"></strong><div id="advice"></div></div></div>
+<div id="splash"></div><div id="notice"></div><div id="mapBox"><canvas id="map" width="380" height="342"></canvas><span id="distance"></span></div>
+<div id="gauge"><div><b id="speed">0</b><span>km/h</span></div><div class="rpm"><i id="rpm"></i></div><div class="shift"><strong id="gear">N</strong><span id="surface"></span></div></div>
+<div id="hints">W 加速　 S 刹车 / 倒车　 A D 转向　 空格 手刹　 C 视角　 R 回正</div>
+<div id="mobile"><div><button data-key="left" aria-label="左转"><svg class="flip"><use href="#chevron"/></svg></button><button data-key="right" aria-label="右转"><svg><use href="#chevron"/></svg></button></div><div><button data-key="hand">手刹</button><button data-key="back">刹车</button><button class="gas" data-key="gas">油门</button></div></div>
+<div id="mobileTools"><button id="camBtn" aria-label="切换视角"><svg><use href="#camera"/></svg></button><button id="rescue" aria-label="回正"><svg><use href="#reset"/></svg></button></div></section>
+<div id="overlay" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="label"><button id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button><div class="cap" id="eyebrow"></div><h2 id="label"></h2><div id="detail"></div><div class="buttons" id="commands"></div></div></div>
+<script>/*bundle*/</script></body></html>
