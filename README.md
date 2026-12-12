@@ -2,7 +2,7 @@
 
 一款可以离线玩的单人 3D 拉力计时赛。开着 911 Dakar 沿雪山湖岸起跑，换上皮卡穿过赤岩峡谷，再到雨夜港区挑战自己的最佳圈速。
 
-**[下载完整游戏 ZIP](https://github.com/DENGHEZI/snowline-rally/archive/refs/heads/main.zip)**　·　解压后双击 **`雪线拉力.html`** 即可开始，无需安装 Node.js 或 Blender。
+**[打开离线游戏文件](./雪线拉力.html)** → 在 GitHub 文件页点击右上角的下载图标（Download raw file）→ 双击保存的 **`雪线拉力.html`**。只需这一个文件，无需安装 Node.js 或 Blender。
 
 ![车库中的白蓝涂装 911 Dakar，背景为雪岭湖湾，底部可选赛道和驾驶模式](docs/images/911-dakar.jpg)
 
